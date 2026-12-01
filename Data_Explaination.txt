@@ -1,0 +1,52 @@
+In easy language
+
+What the data is. Each .h5 file is one day of Berlin (or Istanbul) traffic, like a flipbook. The day has 288 pages, one every 5 minutes. Each page is a photo of the whole city on a 495 × 436 grid. Every pixel on a page has 3 numbers:
+
+Number	What it means	Range
+1st	volume: how much traffic is in that pixel	0 to 255
+2nd	speed: how fast it moves	0 to 255
+3rd	heading: which direction it moves, as a code	0, 1, 85, 170 or 255
+
+About 91 to 94% of pixels are 0, because most of the map is not road or has no traffic at that moment. That is why the map looks like roads on a black background.
+
+The folders. There are two cities, and each is split into three groups:
+
+training: 285 days. The model learns from these.
+validation: 7 days. We check progress on these during training.
+test: 72 days. Kept untouched for the final exam.
+
+Istanbul has the same counts. We only sampled Berlin. The sampled copies are in data/Berlin_sampled/: 28 train days, 7 validation days, and 14 test days (planned, not yet confirmed copied).
+
+What we are doing. We show the model 1 hour of maps (12 pages) and ask it to draw the next 30 minutes (6 pages). It learns by comparing its drawing to what really happened. We judge it against the simplest guess possible: “nothing changes, repeat the last map”. If the model can’t beat that guess, it hasn’t learned anything useful.
+
+Technically
+
+File format (confirmed). One dataset named array, shape (288, 495, 436, 3), dtype uint8, no attributes. That is 186,468,480 bytes per day, which is 288 frames × 215,820 pixels × 3 channels.
+
+Inferred, not stored in the files:
+
+5-minute frames, from 288 per day.
+Channel order volume, speed, heading, from your own variable names.
+“100m” in the filename suggests about 100 m per pixel, so the map is about 50 × 44 km. That is my reading of the name.
+The shape matches what I remember of the Traffic4Cast 2019 data, but nothing in your files confirms it. Check the official documentation before you say so in a report.
+
+Windows. An 18-frame window is 12 input frames plus 6 target frames, and it always stays inside one day. A day gives 271 windows at stride 1. At stride 6 you get 46 per day: 28 × 46 = 1,288 training windows and 7 × 46 = 322 validation windows, which matches your log.
+
+prep() in preprocess.py:
+
+Volume and speed are divided by 255, giving values from 0 to 1.
+Heading becomes 4 one-hot channels for the codes 1, 85, 170 and 255. Code 0 becomes all zeros.
+Each input frame has 6 channels (volume, speed, 4 heading), and 12 frames give X with shape (495, 436, 72).
+Y has shape (495, 436, 24): 6 volume frames, 6 speed frames, then the mask twice. The mask is 1 where the target volume is greater than 0.
+The U-Net pads to 496 × 448, learns, and crops back, outputting 12 channels (6 volume, 6 speed).
+The loss is a masked mean absolute error, so only road pixels count.
+
+My view of the data, including weak points
+
+Sparse by nature: the mask is necessary, because predicting all zeros would otherwise score well. The mask comes from the future volume, so it can’t be used when predicting for real. It is fine for evaluation, and the same mask is applied to persistence, so the comparison is fair.
+False alarms aren’t punished: the loss only looks where real traffic exists. A model that paints traffic on empty roads isn’t penalised. A second metric on the full map would catch that.
+Probe-style values: volume and speed are quantised to 0 to 255, and I don’t know whether volume is clipped at 255 or what the speed units are. Your earlier output shows both channels reach 255.
+Heading: the codes 0, 1, 85, 170 and 255 are categories, which is why one-hot is correct. I don’t know which direction each code means, and the model doesn’t need to.
+Overlap: windows at stride 6 share 12 of 18 frames, so training and validation windows are highly correlated. The 7 validation days are few. Treat the validation number as indicative, not precise.
+Splits are by day: different days, never one day split across groups. That avoids direct leakage. Neighbouring days are still similar, so I’d mention it in your write-up.
+Only the year 2018: one year, one cross-city check, so the generalisation claim stays modest.

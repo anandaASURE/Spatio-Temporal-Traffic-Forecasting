@@ -1,0 +1,47 @@
+x:\PROJECT\MAIN\
+├── data\
+│   ├── Berlin_2018\Berlin\
+│   │   ├── Berlin_training\        285 files (originals, never touched)
+│   │   ├── Berlin_validation\      7 files
+│   │   └── Berlin_test\            72 files
+│   ├── Istanbul_2018\Istanbul\
+│   │   ├── Istanbul_training\      285 files
+│   │   ├── Istanbul_validation\    7 files
+│   │   └── Istanbul_test\          72 files (first 3 confirmed int16)
+│   ├── Berlin_sampled\             ← old 28-day sample, untouched
+│   │   ├── train\                  28 files
+│   │   ├── validation\             7 files
+│   │   └── test\                   14 files
+│   └── Berlin_big_sampled_80\      ← new, just created -------------------------USE this to train ConvLSTM 
+│       ├── train\                  80 files
+│       ├── validation\             7 files
+│       └── test\                   24 files
+├── sampled_data\
+│   ├── berlin_train.csv            (28-day manifest, seed 42)
+│   ├── berlin_validation.csv
+│   ├── berlin_test.csv
+│   ├── berlin_train_80.csv         (80-day manifest, seed 99)
+│   ├── berlin_validation_80.csv
+│   └── berlin_test_80.csv
+├── notebooks\
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_istanbul_inspection.ipynb
+│   ├── 03_loader_check.ipynb
+│   └── 04_unet_smoke_test.ipynb
+|   └── 05_unet_MAIN_RUN.ipynb ---------->main UNET notebook
+|    -----06--------------------------------> put ConvLSTM notebook here 
+├── src\
+│   ├── prepare_data.py
+│   ├── prepare_data.ipynb          (original 28-day)
+│   ├── prepare_data_80.ipynb       (new 80-day)
+│   ├── data_loader.py
+│   ├── preprocess.py
+│   └── unet.py
+|     --------------------> put ConvLSTM py file here - for refernce look at the UNET py  
+├── outputs\
+│   └── traffic_outputs_old\            (28day experiment old model checkpoints etc.)
+|   └── traffic_outputs\            (new Unet model checkpoints etc.)
+|   └── ConvLSTM_out\            (ConvLSTM model checkpoints etc.)
+|
+|
+└── traffic_day.gif
