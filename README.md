@@ -1,9 +1,9 @@
 # Spatio-Temporal Traffic Forecasting
 ### Deterministic, Recurrent, and Diffusion-Based Deep Learning for Urban Traffic Volume & Speed Prediction
 
-**Authors:** Hansika Mittal, Ananda Jana
+**Author:** Ananda Jana
 **Institution:** IISER Thiruvananthapuram
-**Instructor:** Dr. Alwin Poulose
+
 
 ---
 
@@ -54,9 +54,6 @@ Training diffusion end-to-end (rather than as a residual correction), sparsity-a
 **Data Engineering:** Large-scale HDF5 time-series pipelines · Windowed sequence generation · Normalization & feature encoding · Reproducible train/val/test splitting
 **Tooling & Practices:** Google Colab / Drive-based resumable training pipelines · Experiment checkpointing & recovery · Quantitative model evaluation & benchmarking · Technical reporting and presentation
 
-## Acknowledgments
-
-We thank our course instructor Dr. Alwin Poulose for his guidance, IISER Thiruvananthapuram for the opportunity to undertake this project, and the Traffic4Cast team for making the dataset publicly available.
 
 ## References
 
