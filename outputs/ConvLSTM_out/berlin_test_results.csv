@@ -1,0 +1,5 @@
+metric,value
+ConvLSTM masked MAE,0.06496316559463954
+Persistence masked MAE,0.11480649658221048
+Volume masked MAE,0.0234087795232734
+Speed masked MAE,0.10651755206916289
