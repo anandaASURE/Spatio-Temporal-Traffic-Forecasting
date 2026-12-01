@@ -1,0 +1,15 @@
+city,split,filename,date,weekday,relative_path,seed
+Berlin,test,20180102_100m_bins.h5,2018-01-02,Tue,data\Berlin_sampled\test\20180102_100m_bins.h5,42
+Berlin,test,20180217_100m_bins.h5,2018-02-17,Sat,data\Berlin_sampled\test\20180217_100m_bins.h5,42
+Berlin,test,20180405_100m_bins.h5,2018-04-05,Thu,data\Berlin_sampled\test\20180405_100m_bins.h5,42
+Berlin,test,20180425_100m_bins.h5,2018-04-25,Wed,data\Berlin_sampled\test\20180425_100m_bins.h5,42
+Berlin,test,20180507_100m_bins.h5,2018-05-07,Mon,data\Berlin_sampled\test\20180507_100m_bins.h5,42
+Berlin,test,20180515_100m_bins.h5,2018-05-15,Tue,data\Berlin_sampled\test\20180515_100m_bins.h5,42
+Berlin,test,20180518_100m_bins.h5,2018-05-18,Fri,data\Berlin_sampled\test\20180518_100m_bins.h5,42
+Berlin,test,20180802_100m_bins.h5,2018-08-02,Thu,data\Berlin_sampled\test\20180802_100m_bins.h5,42
+Berlin,test,20180902_100m_bins.h5,2018-09-02,Sun,data\Berlin_sampled\test\20180902_100m_bins.h5,42
+Berlin,test,20180921_100m_bins.h5,2018-09-21,Fri,data\Berlin_sampled\test\20180921_100m_bins.h5,42
+Berlin,test,20180926_100m_bins.h5,2018-09-26,Wed,data\Berlin_sampled\test\20180926_100m_bins.h5,42
+Berlin,test,20181112_100m_bins.h5,2018-11-12,Mon,data\Berlin_sampled\test\20181112_100m_bins.h5,42
+Berlin,test,20181124_100m_bins.h5,2018-11-24,Sat,data\Berlin_sampled\test\20181124_100m_bins.h5,42
+Berlin,test,20181223_100m_bins.h5,2018-12-23,Sun,data\Berlin_sampled\test\20181223_100m_bins.h5,42
