@@ -34,9 +34,16 @@ The diffusion component is the project's central contribution: instead of genera
 | **Conditional Residual Diffusion** | Generative refiner | Learns the distribution of U-Net's *residual errors* (not the forecast itself), conditioned on the U-Net output and recent frames; trained with a road-weighted v-prediction loss and sampled via 20-step DDIM for multiple candidate corrections |
 
 All three are evaluated with **road-masked MAE/RMSE/R²** (error only where traffic exists) alongside **whole-map MAE** (which also penalizes hallucinated traffic in empty regions) — a loss/metric design built specifically to handle the extreme sparsity of traffic maps (~91–94% zero-valued pixels).
-<img width="1600" height="1067" alt="image" src="https://github.com/user-attachments/assets/a2452898-0372-484c-9024-df0bef94aadd" />
-<img width="1807" height="1205" alt="image" src="https://github.com/user-attachments/assets/bd656252-36fb-4a79-8945-b08fe7c62949" />
-<img width="1764" height="1177" alt="image" src="https://github.com/user-attachments/assets/3cf14422-2f67-4cbf-a46d-2a4324cbdac5" />
+
+# UNet
+<img width="1200" height="800" alt="U-Net Architecture" src="https://github.com/user-attachments/assets/a2452898-0372-484c-9024-df0bef94aadd" />
+
+# ConvLSTM
+<img width="1355" height="904" alt="ConvLSTM Model Architecture" src="https://github.com/user-attachments/assets/bd656252-36fb-4a79-8945-b08fe7c62949" />
+
+# Conditional Residual Diffusion
+<img width="1323" height="883" alt="Residual Diffusion Pipeline" src="https://github.com/user-attachments/assets/3cf14422-2f67-4cbf-a46d-2a4324cbdac5" />
+
 
 
 ## Key Findings
